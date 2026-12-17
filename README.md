@@ -89,7 +89,7 @@ Send the token as `Authorization: Bearer <token>`.
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 16 or later
+- Node.js 16–24. On Node 25 or later the backend crashes at startup, because `jsonwebtoken` depends on `buffer-equal-constant-time`, which uses the removed `SlowBuffer` API.
 - A MongoDB database (local or MongoDB Atlas)
 
 ### Setup
