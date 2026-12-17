@@ -33,6 +33,24 @@ A full-stack web voting application built with the **MERN stack**. Voters regist
 | Auth | JSON Web Tokens, bcryptjs |
 | Tooling | Nodemon, Concurrently, Create React App |
 
+## 🏗️ Architecture
+
+```
+┌──────────────────────────────┐
+│  React 18 + Redux Toolkit    │  screens: Home, Login, Register,
+│  React Router (protected)    │  Dashboard, Profile
+└──────────────┬───────────────┘
+               │ REST (Axios, JWT in Authorization header)
+┌──────────────▼───────────────┐
+│  Node.js + Express           │  /api/user, /api/candidate
+│  JWT auth middleware         │  error + 404 middleware
+└──────────────┬───────────────┘
+               │ Mongoose
+┌──────────────▼───────────────┐
+│  MongoDB                     │  users, candidates
+└──────────────────────────────┘
+```
+
 ## 📁 Project Structure
 
 ```
@@ -107,6 +125,23 @@ The React dev server proxies API calls to `http://localhost:5000`.
 
 Load candidates into the `candidates` collection before voting. You can use the sample data in [`frontend/src/app/candidateData.js`](frontend/src/app/candidateData.js).
 
+### Available scripts
+
+| Command | Description |
+|---|---|
+| `npm start` | Start the backend server |
+| `npm run server` | Start the backend with Nodemon (auto-restart) |
+| `npm run client` | Start the React frontend |
+| `npm run dev` | Run backend and frontend together with Concurrently |
+
+## 🔐 Security Notes
+
+- Passwords are hashed with bcrypt (10 salt rounds) by a Mongoose `pre('save')` hook and never returned by the API.
+- Protected routes check a `Bearer` JWT signed with `JWT_SECRET` and load the user without the password field.
+- Secrets live in `.env`, which is git-ignored. `.env.example` lists the required keys.
+
+> This is an educational portfolio project and has not been security-audited. Don't use it for real elections.
+
 ## 🛣️ Roadmap
 
 - [ ] Finish the admin panel UI (currently a placeholder)
@@ -117,3 +152,7 @@ Load candidates into the `candidates` collection before voting. You can use the 
 ## 👨‍💻 Author
 
 **Sukalyan Roy**: [Portfolio](https://sukalyan.netlify.app/) · [LinkedIn](https://www.linkedin.com/in/sukalyan1/) · [GitHub](https://github.com/SUKALYANROY1)
+
+## 📄 License
+
+ISC (as declared in `package.json`).
